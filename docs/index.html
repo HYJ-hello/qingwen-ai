@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-color-mode="light" data-theme-choice="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轻问 AI · 把问题，交给思考。｜Android AI 对话客户端</title>
+  <meta name="description" content="轻问 AI 是一个本地优先的 Android AI 对话客户端：自带厂商 API Key，支持 DeepSeek 深度思考、联网搜索、多厂商接入、图片/PDF/DOCX 附件预览与在线检查更新。开源，MIT License。">
+  <meta name="theme-color" content="#0f5d50">
+  <link rel="canonical" href="https://hyj-hello.github.io/qingwen-ai/">
+  <meta property="og:title" content="轻问 AI · 把问题，交给思考。">
+  <meta property="og:description" content="本地优先的 Android AI 对话客户端。DeepSeek 深度思考与联网搜索、多厂商、附件与预览、在线更新。">
+  <meta property="og:url" content="https://hyj-hello.github.io/qingwen-ai/">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://hyj-hello.github.io/qingwen-ai/assets/logo.svg">
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script>
+    (function () {
+      try {
+        var c = localStorage.getItem("qingwen_theme") || "light";
+        var dark = c === "auto"
+          ? (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          : c === "dark";
+        document.documentElement.setAttribute("data-color-mode", dark ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme-choice", c);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="site-header" id="top">
+    <a class="brand" href="./" aria-label="轻问 AI 首页">
+      <img class="avatar" src="assets/logo.svg" alt="轻问 AI 图标" width="56" height="56">
+      <span class="brand-name">轻问 AI</span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="#features">功能</a>
+      <a class="nav-link" href="#preview">预览</a>
+      <a class="nav-link" href="#download">下载</a>
+      <a class="nav-link" href="#changelog">更新日志</a>
+      <a class="nav-link" href="https://github.com/HYJ-hello/qingwen-ai" target="_blank" rel="noopener">GitHub ↗</a>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="切换主题" title="切换主题">亮</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <p class="tagline">把问题，交给思考。 <span class="tagline-muted">— 一个本地优先的 Android AI 对话客户端。</span></p>
+
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">ANDROID · KOTLIN · JETPACK COMPOSE · MIT</p>
+        <h1 id="hero-title">把问题，<br>交给思考。</h1>
+        <p class="lead">填入你自己的厂商 API Key，在简洁的纸感界面里对话。支持 DeepSeek 深度思考、联网搜索、多厂商 OpenAI 兼容接口，以及图片、PDF、DOCX 附件的预览与发送。</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/HYJ-hello/qingwen-ai/releases/download/v1.2.0/qingwen-ai-1.2.0.apk" target="_blank" rel="noopener">下载 v1.2.0 · Android 8.0+ ↓</a>
+          <a class="btn" href="https://github.com/HYJ-hello/qingwen-ai" target="_blank" rel="noopener">GitHub 源码 ↗</a>
+        </div>
+        <div class="labels" aria-label="项目标签">
+          <span class="label label-green">v1.2.0</span>
+          <span class="label label-blue">Kotlin</span>
+          <span class="label label-purple">Jetpack Compose</span>
+          <span class="label label-teal">DeepSeek</span>
+          <span class="label label-gray">MIT</span>
+        </div>
+      </div>
+
+      <div class="hero-art" id="preview">
+        <div class="phone" role="img" aria-label="轻问 AI 对话界面示意：用户询问 DeepSeek 更新，助手显示深度思考、联网检索、来源引用和流式回答。">
+          <div class="phone-bar">
+            <span class="phone-brand">轻问</span>
+            <span class="phone-model">DeepSeek · flash ▾</span>
+          </div>
+          <div class="phone-user">DeepSeek V4.1 有哪些更新？</div>
+          <div class="phone-ai">
+            <span class="phone-ai-name">问 · DeepSeek</span>
+            <div class="phone-panel"><span>◐ <b>已深度思考</b> · 用时 4.2 秒</span><span>⌄</span></div>
+            <div class="phone-panel"><span>◎ <b>联网检索</b> · 3 步 · 5 个来源</span><span>⌄</span></div>
+            <p class="phone-answer">这次更新的重点是 <strong>Agent 能力</strong> 与长上下文执行：模型可以自主搜索、打开网页、核对信息后再回答。</p>
+            <div class="phone-cite"><i>1</i><span>DeepSeek API Docs · 官方文档 ↗</span></div>
+            <div class="phone-cite"><i>2</i><span>更新日志 · release notes ↗</span></div>
+          </div>
+          <div class="phone-composer"><span>＋</span><span class="grow">问点什么…</span><span class="phone-send">➤</span></div>
+          <div class="phone-credit">Powered by HYJ &amp; DeepSeek</div>
+        </div>
+        <p class="phone-caption">界面示意 · 实际界面以安装版本为准</p>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="section-head">
+        <span class="index">01</span>
+        <h2 id="features-title">功能</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="feature-grid">
+        <article class="feature">
+          <span class="num">01 / REASON &amp; SEARCH</span>
+          <h3>深度思考，也能联网求证</h3>
+          <p>DeepSeek 官方协议 <code>thinking</code>、<code>reasoning_effort</code>（low / high / max）、<code>deepseek_web_search</code> 与 <code>deepseek_read_url</code>。思考过程可折叠，搜索步骤与参考来源清晰可见。</p>
+        </article>
+        <article class="feature">
+          <span class="num">02 / ATTACHMENTS</span>
+          <h3>把文件带进对话</h3>
+          <p>支持图片（JPEG / PNG / GIF / WebP）、文本与代码、PDF、DOCX。图片以多模态内容发送；文本类在本地提取后拼入上下文。导入前可预览，已发送的附件也能再次打开。</p>
+        </article>
+        <article class="feature">
+          <span class="num">03 / PROVIDERS</span>
+          <h3>多厂商，用自己的 Key</h3>
+          <p>内置 DeepSeek 官方、OpenAI、OpenRouter、硅基流动、Kimi、阿里云百炼、智谱 AI、Gemini 预设，也支持任意 OpenAI 兼容的 <code>/chat/completions</code> 接口。</p>
+        </article>
+        <article class="feature">
+          <span class="num">04 / STREAMING</span>
+          <h3>流式输出，有迹可循</h3>
+          <p>SSE 逐字输出，可以随时停止与重试。Markdown 标题、列表、引用与代码块完整渲染，回答支持一键复制，token 用量与思考用时一目了然。</p>
+        </article>
+        <article class="feature">
+          <span class="num">05 / SECURITY</span>
+          <h3>本地优先的安全模型</h3>
+          <p>API Key 使用 Android Keystore 的 AES-256-GCM 加密，只存本机；仅允许 HTTPS；不接入统计或广告 SDK，不参与系统备份。对话与附件保存在应用私有目录。</p>
+        </article>
+        <article class="feature">
+          <span class="num">06 / UPDATES</span>
+          <h3>软件内更新日志与在线检查</h3>
+          <p>把所有版本的改进留在应用里。在线更新依次读取 GitHub Pages 清单、GitHub Raw 与 Releases API，也支持自定义 HTTPS 清单（如 Cloudflare Worker / Pages）。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="download" aria-labelledby="download-title">
+      <div class="section-head">
+        <span class="index">02</span>
+        <h2 id="download-title">下载与安装</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="download-box">
+        <div>
+          <h3>轻问 AI v1.2.0</h3>
+          <p class="muted">Release APK · Android 8.0+（minSdk 26）· 约 7.57 MB · 发布于 2026-12-20</p>
+          <p class="muted">同一签名密钥，可覆盖安装 1.0.0 / 1.1.0，原有会话与配置保留。Debug 包（<code>com.qingwen.ai.debug</code>）可与 Release 共存。</p>
+        </div>
+        <div class="download-actions">
+          <a class="btn btn-primary" href="https://github.com/HYJ-hello/qingwen-ai/releases/download/v1.2.0/qingwen-ai-1.2.0.apk" target="_blank" rel="noopener">下载 APK ↗</a>
+          <a class="btn" href="https://github.com/HYJ-hello/qingwen-ai/releases/tag/v1.2.0" target="_blank" rel="noopener">Release 页面 ↗</a>
+        </div>
+      </div>
+
+      <div class="hash-box" aria-label="APK SHA-256 校验值">
+        <span class="hash-label">SHA-256</span>
+        <code id="apkHash">bfcbbaab622106a41889060879c81197ac2e316156b789455e5f7cb351eb116d</code>
+        <button class="btn btn-small" type="button" data-copy-target="apkHash">复制</button>
+      </div>
+
+      <h3 class="subhead">adb 安装</h3>
+      <pre><code>adb install -r qingwen-ai-1.2.0.apk</code></pre>
+
+      <h3 class="subhead">在线检查更新</h3>
+      <p class="muted">打开应用：<b>设置 → 更新与关于 → 检查更新</b>。应用不会自动安装更新包，下载后由 Android 系统校验签名。</p>
+      <p class="muted">更新源依次为 <a href="update.json">GitHub Pages 的 update.json</a>、<a href="https://raw.githubusercontent.com/HYJ-hello/qingwen-ai/main/docs/update.json" target="_blank" rel="noopener">GitHub Raw</a> 与 <a href="https://api.github.com/repos/HYJ-hello/qingwen-ai/releases/latest" target="_blank" rel="noopener">GitHub Releases API</a>。在「更新源设置」中填写 Cloudflare Worker 的 HTTPS 地址，即可使用自己的镜像。</p>
+    </section>
+
+    <section class="section" id="changelog" aria-labelledby="changelog-title">
+      <div class="section-head">
+        <span class="index">03</span>
+        <h2 id="changelog-title">更新日志</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <p class="section-intro">应用内「设置 → 更新与关于 → 更新日志」展示同一份版本记录。</p>
+      <div class="timeline">
+        <article class="release">
+          <div class="release-head">
+            <span class="release-version">v1.2.0</span>
+            <span class="label label-green">当前版本</span>
+            <span class="release-title">在线更新、更新日志与开源发布</span>
+            <span class="release-date">2026-12-20</span>
+          </div>
+          <ul>
+            <li>新增软件内「更新日志」页面，按版本查看每一个改进。</li>
+            <li>新增在线检查更新：依次读取 GitHub Pages 更新清单、GitHub Raw 与 GitHub Releases API，并支持自定义 HTTPS 更新源（兼容 Cloudflare Worker / Pages）。</li>
+            <li>发现新版本时展示版本号、发布日期、更新摘要与下载入口；更新包不会自动安装，下载后由 Android 校验签名。</li>
+            <li>设置页新增「更新与关于」卡片，集中显示当前版本、检查更新与更新日志入口。</li>
+            <li>开源至 GitHub：新增项目介绍网站、MIT License、贡献指南与 GitHub 发布配置。</li>
+          </ul>
+        </article>
+        <article class="release">
+          <div class="release-head">
+            <span class="release-version">v1.1.0</span>
+            <span class="release-title">署名、附件与软件内版本号</span>
+            <span class="release-date">2026-12-20</span>
+          </div>
+          <ul>
+            <li>加入「Powered by HYJ &amp; DeepSeek」署名。</li>
+            <li>新增图片、文本/代码、PDF、DOCX 附件与软件内预览；每条消息最多 5 个附件。</li>
+            <li>图片以多模态 image_url 发送，文本类附件在本地提取文字后拼入问题上下文。</li>
+            <li>设置页顶栏与页脚、历史抽屉显示软件版本号。</li>
+          </ul>
+        </article>
+        <article class="release">
+          <div class="release-head">
+            <span class="release-version">v1.0.0</span>
+            <span class="release-title">首个可安装版本</span>
+            <span class="release-date">2026-12-19</span>
+          </div>
+          <ul>
+            <li>原生 Android（Kotlin + Jetpack Compose）AI 对话客户端。</li>
+            <li>支持多厂商配置、SSE 流式输出、停止与重试。</li>
+            <li>DeepSeek 官方协议：深度思考、思考强度、联网搜索、深度思考搜索与参考来源。</li>
+            <li>API Key 使用 Android Keystore 加密；仅允许 HTTPS；会话保存在本机。</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="opensource" aria-labelledby="opensource-title">
+      <div class="section-head">
+        <span class="index">04</span>
+        <h2 id="opensource-title">开源与文档</h2>
+        <span class="rule" aria-hidden="true"></span>
+      </div>
+      <div class="link-grid">
+        <a class="link-card" href="https://github.com/HYJ-hello/qingwen-ai" target="_blank" rel="noopener">
+          <b>GitHub 仓库 ↗</b>
+          <span>完整源码、提交记录、Issues 与 Releases。</span>
+        </a>
+        <a class="link-card" href="https://github.com/HYJ-hello/qingwen-ai/blob/main/README.md" target="_blank" rel="noopener">
+          <b>README ↗</b>
+          <span>功能说明、首次使用、E 盘构建步骤与已知边界。</span>
+        </a>
+        <a class="link-card" href="https://github.com/HYJ-hello/qingwen-ai/blob/main/docs/SECURITY.md" target="_blank" rel="noopener">
+          <b>安全模型 ↗</b>
+          <span>Keystore、HTTPS、附件解析与隐私边界。</span>
+        </a>
+        <a class="link-card" href="https://github.com/HYJ-hello/qingwen-ai/blob/main/docs/ARCHITECTURE.md" target="_blank" rel="noopener">
+          <b>架构文档 ↗</b>
+          <span>请求构建、SSE 解析、附件流程与关键决策。</span>
+        </a>
+        <a class="link-card" href="https://github.com/HYJ-hello/qingwen-ai/blob/main/CHANGELOG.md" target="_blank" rel="noopener">
+          <b>CHANGELOG.md ↗</b>
+          <span>纯文本版本记录，与应用内更新日志同步。</span>
+        </a>
+        <a class="link-card" href="https://github.com/HYJ-hello/qingwen-ai/tree/main/docs/cloudflare-worker" target="_blank" rel="noopener">
+          <b>Cloudflare Worker 镜像 ↗</b>
+          <span>用 Worker 代理 update.json，在应用内填入地址即可。</span>
+        </a>
+      </div>
+      <div class="callout">
+        <b>隐私提示：</b>轻问 AI 没有自建后端，不会把 API Key 发送给任何额外服务器。API Key 只保存在本机并由 Android Keystore 加密；对话与附件保存在应用私有目录。你选择的模型厂商会收到你发送的问题与附件内容。详见<a href="https://github.com/HYJ-hello/qingwen-ai/blob/main/docs/SECURITY.md" target="_blank" rel="noopener">安全模型</a>。
+      </div>
+      <div class="callout callout-dark">
+        <b>参与贡献：</b>欢迎提交 Issue 或 Pull Request。这是一个个人开源项目，与 DeepSeek 官方无隶属关系；使用各厂商 API 时请遵守其服务条款与计费规则。
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">Powered by HYJ &amp; DeepSeek</div>
+    <div>© <span id="year">2026</span> HYJ <span class="footer-sep">·</span> <a href="https://hyj-hello.github.io/">HYJ Space</a> <span class="footer-sep">·</span> <a href="https://github.com/HYJ-hello/qingwen-ai">GitHub</a> <span class="footer-sep">·</span> <a href="update.json">update.json</a></div>
+    <div>独立个人项目 · 与 DeepSeek 官方无隶属关系</div>
+  </footer>
+
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

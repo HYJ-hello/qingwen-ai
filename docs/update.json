@@ -1,0 +1,17 @@
+{
+  "versionName": "1.2.0",
+  "versionCode": 3,
+  "publishedAt": "2026-12-20",
+  "changelog": [
+    "新增软件内「更新日志」页面，按版本查看每一个改进。",
+    "新增在线检查更新：依次读取 GitHub Pages 更新清单、GitHub Raw 与 GitHub Releases API，并支持自定义 HTTPS 更新源（兼容 Cloudflare Worker / Pages）。",
+    "发现新版本时展示版本号、发布日期、更新摘要与下载入口；更新包不会自动安装，下载后由 Android 校验签名。",
+    "设置页新增「更新与关于」卡片，集中显示当前版本、检查更新与更新日志入口。",
+    "开源至 GitHub：新增项目介绍网站、MIT License、贡献指南与 GitHub 发布配置。"
+  ],
+  "downloadUrl": "https://github.com/HYJ-hello/qingwen-ai/releases/download/v1.2.0/qingwen-ai-1.2.0.apk",
+  "releaseNotesUrl": "https://hyj-hello.github.io/qingwen-ai/#changelog",
+  "minimumSupportedVersionCode": 1,
+  "sha256": "bfcbbaab622106a41889060879c81197ac2e316156b789455e5f7cb351eb116d",
+  "sizeBytes": 7566236
+}

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <!-- Adaptive icons must live in a v26-qualified folder for AAPT to expose
+         them as mipmap/ic_launcher; minSdk is already 26, so this warning is
+         a false positive for this project. -->
+    <issue id="ObsoleteSdkInt">
+        <ignore path="src/main/res/mipmap-anydpi-v26" />
+    </issue>
+</lint>
